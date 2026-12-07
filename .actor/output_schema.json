@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OFAC Sanctions & RDAP Compliance Output",
+  "description": "OFAC SDN screening results, RDAP domain enrichment records, and run summary.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Compliance Screening & RDAP Results",
+      "description": "Dataset items containing OFAC entity/wallet match results and IANA RDAP domain enrichment records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary with total_checks and critical_or_high counts.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "check_type": { "type": "string" },
+      "input": { "type": "string" },
+      "risk_level": { "type": "string" },
+      "matched": { "type": "boolean" },
+      "highest_confidence": { "type": "number" },
+      "match_count": { "type": "integer" },
+      "matches": { "type": "array" },
+      "domain": { "type": "string" },
+      "tld": { "type": "string" },
+      "rdap_server": { "type": "string" },
+      "registrar": { "type": ["string", "null"] },
+      "iana_registrar_id": { "type": ["string", "null"] },
+      "created_at": { "type": ["string", "null"] },
+      "expires_at": { "type": ["string", "null"] },
+      "last_changed_at": { "type": ["string", "null"] },
+      "domain_age_days": { "type": ["integer", "null"] },
+      "days_until_expiry": { "type": ["integer", "null"] },
+      "status": { "type": "array", "items": { "type": "string" } },
+      "nameservers": { "type": "array", "items": { "type": "string" } },
+      "dnssec_signed": { "type": "boolean" },
+      "compliance_flags": { "type": "array", "items": { "type": "string" } },
+      "error": { "type": "string" },
+      "checked_at": { "type": "string" }
+    },
+    "required": ["check_type", "input", "risk_level", "checked_at"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "check_type",
+          "input",
+          "risk_level",
+          "matched",
+          "highest_confidence",
+          "match_count",
+          "registrar",
+          "domain_age_days",
+          "compliance_flags",
+          "checked_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "check_type": { "label": "Check Type", "format": "text" },
+          "input": { "label": "Input", "format": "text" },
+          "risk_level": { "label": "Risk Level", "format": "text" },
+          "matched": { "label": "OFAC Matched", "format": "boolean" },
+          "highest_confidence": { "label": "Confidence", "format": "number" },
+          "match_count": { "label": "Matches", "format": "number" },
+          "registrar": { "label": "Registrar", "format": "text" },
+          "domain_age_days": { "label": "Domain Age (Days)", "format": "number" },
+          "compliance_flags": { "label": "Compliance Flags", "format": "array" },
+          "checked_at": { "label": "Checked At", "format": "date" }
+        }
+      }
+    }
+  }
+}
