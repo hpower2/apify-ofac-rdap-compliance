@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once when an OFAC & RDAP compliance screening run starts.",
+    "eventPriceUsd": 0.005
+  },
+  "compliance-check": {
+    "eventTitle": "Compliance check",
+    "eventDescription": "Charged per entity, crypto wallet, or domain screened/enriched.",
+    "eventPriceUsd": 0.005
+  }
+}

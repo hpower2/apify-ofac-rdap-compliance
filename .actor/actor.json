@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "ofac-rdap-compliance",
+  "title": "OFAC Sanctions & RDAP Domain Compliance Enricher",
+  "description": "Screen entity/person names and crypto wallets against the live US Treasury OFAC SDN list (exact + fuzzy matching with confidence scores) and enrich domains via live IANA RDAP bootstrap (registrar, creation/expiry dates, EPP status, compliance flags). Zero API keys required.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "input": "./input_schema.json",
+  "readme": "../README.md",
+  "meta": {
+    "templateId": "python-start"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "OFAC Sanctions & RDAP Domain Compliance Input",
+  "description": "Provide entity/person names, crypto wallet addresses, and/or domain names for live OFAC SDN screening and IANA RDAP compliance enrichment.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "entities": {
+      "title": "Entities / Person Names to Screen (OFAC SDN)",
+      "type": "array",
+      "description": "List of company or individual names to screen against the live US Treasury OFAC SDN list.",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "BANCO NACIONAL DE CUBA",
+        "Acme Software Labs Inc"
+      ],
+      "editor": "stringList"
+    },
+    "wallets": {
+      "title": "Crypto Wallet Addresses to Screen (OFAC SDN)",
+      "type": "array",
+      "description": "List of cryptocurrency wallet addresses (BTC, ETH, USDT, TRX, etc.) to screen against OFAC SDN digital currency remarks.",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "0x8589427373D6D84E98730D7795D8f6f8731FDA16"
+      ],
+      "editor": "stringList"
+    },
+    "domains": {
+      "title": "Domains to Enrich (IANA RDAP)",
+      "type": "array",
+      "description": "List of domain names to enrich via live IANA RDAP bootstrap (registrar, creation/expiry dates, age, EPP status, DNSSEC).",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "github.com",
+        "example.com"
+      ],
+      "editor": "stringList"
+    },
+    "fuzzyThreshold": {
+      "title": "OFAC Fuzzy Match Threshold",
+      "type": "number",
+      "description": "Minimum similarity score (0.50 to 1.00) required to report a fuzzy OFAC SDN name match.",
+      "default": 0.82,
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "editor": "number"
+    },
+    "maxMatchesPerEntity": {
+      "title": "Max OFAC Matches per Entity",
+      "type": "integer",
+      "description": "Maximum number of top OFAC SDN candidate matches returned per screened entity.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25,
+      "editor": "number"
+    }
+  },
+  "required": []
+}
